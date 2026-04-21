@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        body { background: #0f0f0f; color: #ffffff; font-family: -apple-system, sans-serif; text-align: center; margin: 0; padding: 15px; }
+        h3 { color: #0088cc; margin-bottom: 20px; }
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        button { 
+            background: #1c1c1e; color: white; border: 1px solid #3a3a3c; 
+            padding: 25px 10px; border-radius: 12px; font-size: 14px; font-weight: bold;
+            transition: 0.2s;
+        }
+        button:active { background: #2c2c2e; transform: scale(0.95); border-color: #0088cc; }
+        #status { 
+            margin-top: 25px; padding: 15px; border-radius: 12px; 
+            background: #1c1c1e; display: none; border: 1px dashed #444;
+        }
+    </style>
+</head>
+<body>
+    <h3>💎 OTC TERMINAL</h3>
+    <div class="grid">
+        <button onclick="send('EURUSD')">EURUSD</button>
+        <button onclick="send('GBPUSD')">GBPUSD</button>
+        <button onclick="send('AUDCAD')">AUDCAD</button>
+        <button onclick="send('USDJPY')">USDJPY</button>
+        <button onclick="send('EURJPY')">EURJPY</button>
+        <button onclick="send('USDCHF')">USDCHF</button>
+    </div>
+    <div id="status"></div>
+
+    <script>
+        let tg = window.Telegram.WebApp;
+        tg.expand();
+        tg.ready();
+
+        function send(pair) {
+            document.getElementById('status').style.display = 'block';
+            document.getElementById('status').innerHTML = `🔍 Анализ ${pair}...`;
+            tg.sendData(pair); // Отправка пары боту
+        }
+    </script>
+</body>
+</html>
